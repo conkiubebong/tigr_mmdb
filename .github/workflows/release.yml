@@ -1,0 +1,16 @@
+# Copy this file to .github/workflows/release.yml of a tigr-* module repository.
+# Pushing a tag vX.Y.Z builds, tests, publishes and checks the release; other pushes only check and test.
+name: release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  module:
+    uses: conkiubebong/Tigr/.github/workflows/module-release.yml@main
