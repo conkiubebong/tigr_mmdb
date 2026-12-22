@@ -13,7 +13,7 @@
     "asn",
     "country"
   ],
-  "latest": "v0.3.1",
+  "latest": "v0.3.2",
   "versions": {
     "v0.1.2": {
       "url": "https://github.com/conkiubebong/tigr-mmdb/releases/download/v0.1.2/tigr-mmdb-v0.1.2.zip",
@@ -46,10 +46,20 @@
       "dependencies": {
         "tigr_bytesutil": "v0.2.1"
       }
+    },
+    "v0.3.2": {
+      "url": "https://github.com/conkiubebong/tigr_mmdb/releases/download/v0.3.2/tigr_mmdb-v0.3.2.zip",
+      "sha256": "32c40a6cfbe5c86bc14f8b4c6c2623f02ec28508541c66e4a5515d07cb871457",
+      "date": "2026-12-22",
+      "dependencies": {
+        "tigr_bytesutil": "v0.2.1"
+      }
     }
   },
   "imports": [
-    "mmdb"
+    "mmdb",
+    "mmdb_sys",
+    "mmdb_sys_linux"
   ],
   "verified_targets": [
     "windows-x64"
