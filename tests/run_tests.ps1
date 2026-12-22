@@ -26,6 +26,7 @@ if ($RealDb -ne '') {
         Pop-Location
     } else { Write-Host 'SKIP real database: Go not found' }
 }
+function Test-WslReady { if (-not (Get-Command wsl -ErrorAction SilentlyContinue)) { return $false }; wsl.exe -e true 2>$null | Out-Null; return ($LASTEXITCODE -eq 0) }
 function Wsl-Path([string]$p) { $d = $p.Substring(0, 1).ToLower(); '/mnt/' + $d + $p.Substring(2).Replace('\', '/') }
 
 Write-Host '== test_golden (windows-x64 native)'
@@ -38,7 +39,7 @@ Write-Host '== test_robust (windows-x64 native)'
 & $Daomai build tests\test_robust.tg @paths -o "$tmp\tr.exe"
 if ($LASTEXITCODE -ne 0) { $fail++ } else { & "$tmp\tr.exe" data=tests/data; if ($LASTEXITCODE -ne 0) { $fail++ } }
 
-if (-not $NoLinux -and (Get-Command wsl -ErrorAction SilentlyContinue)) {
+if (-not $NoLinux -and (Test-WslReady)) {
     $lp = @('--path', "$root\tests\select_linux", '--path', $root, '--path', "$root\tests")
     Write-Host '== test_golden (linux-x64 native, WSL)'
     & $Daomai build tests\test_golden.tg --target=linux @lp -o "$tmp\tg_linux"
