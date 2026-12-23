@@ -6,3 +6,4 @@ __tgcache__/
 tests/golden/rust_check/target/
 tests/golden/rust_check/Cargo.lock
 *.tmp
+modules/
